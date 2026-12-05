@@ -3,10 +3,16 @@ import { z } from 'zod';
 
 dotenv.config();
 
+const defaultClientUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : 'http://localhost:3000';
+
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z.coerce.number().int().positive().default(5001),
-  CLIENT_URL: z.string().url().default('http://localhost:3000'),
+  CLIENT_URL: z.string().url().default(defaultClientUrl),
 
   MONGO_URI: z.string().min(1).default('mongodb://localhost:27017/social_app'),
 
